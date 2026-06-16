@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — HeatSafe Khon Kaen</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="dash-header">
+    <div class="dash-logo"><i data-lucide="thermometer" class="icon-logo"></i></div>
+    <div class="dash-title">
+      <h1>HeatSafe Khon Kaen — Dashboard</h1>
+      <p>สถิติความพึงพอใจแบบเรียลไทม์ | อัปเดตอัตโนมัติทุก 10 วินาที</p>
+    </div>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      LIVE
+    </div>
+    <div class="dash-actions">
+      <button class="btn-dash" id="refreshBtn"><i data-lucide="refresh-cw" class="icon-sm"></i> รีเฟรช</button>
+      <a href="index.html" class="btn-dash"><i data-lucide="file-pen-line" class="icon-sm"></i> กรอกแบบสอบถาม</a>
+      <button class="btn-dash danger" id="clearBtn"><i data-lucide="trash-2" class="icon-sm"></i> ล้างข้อมูล</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid">
+      <div class="summary-card card-total">
+        <div class="summary-icon"><i data-lucide="users" class="icon-card"></i></div>
+        <div>
+          <div class="summary-val" id="totalCount">0</div>
+          <div class="summary-label">จำนวนผู้ตอบทั้งหมด</div>
+        </div>
+      </div>
+      <div class="summary-card card-score">
+        <div class="summary-icon"><i data-lucide="star" class="icon-card"></i></div>
+        <div>
+          <div class="summary-val" id="overallMean">—</div>
+          <div class="summary-label">คะแนนเฉลี่ยรวม</div>
+        </div>
+      </div>
+      <div class="summary-card card-best">
+        <div class="summary-icon"><i data-lucide="trophy" class="icon-card"></i></div>
+        <div>
+          <div class="summary-val" style="font-size:1.1rem" id="bestSection">—</div>
+          <div class="summary-label">ด้านที่ได้คะแนนสูงสุด</div>
+        </div>
+      </div>
+      <div class="summary-card card-time">
+        <div class="summary-icon"><i data-lucide="clock" class="icon-card"></i></div>
+        <div>
+          <div class="summary-val" style="font-size:1.1rem" id="lastUpdated">—</div>
+          <div class="summary-label">อัปเดตล่าสุด</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERALL GAUGE -->
+    <div class="gauge-section">
+      <div class="gauge-title"><i data-lucide="activity" class="icon-md"></i> ภาพรวมความพึงพอใจ</div>
+      <div class="gauge-track">
+        <div class="gauge-fill" id="overallGaugeBar"></div>
+      </div>
+      <div class="gauge-label" id="overallGaugeLabel">ยังไม่มีข้อมูล</div>
+      <div class="gauge-scale">
+        <span>1 — น้อยที่สุด</span>
+        <span>2 — น้อย</span>
+        <span>3 — ปานกลาง</span>
+        <span>4 — มาก</span>
+        <span>5 — มากที่สุด</span>
+      </div>
+    </div>
+
+    <!-- NO DATA -->
+    <div id="noDataMsg" style="display:none">
+      <div class="empty-icon"><i data-lucide="inbox" class="icon-empty"></i></div>
+      <h2>ยังไม่มีข้อมูลการตอบแบบสอบถาม</h2>
+      <p>เริ่มเก็บข้อมูลได้เลยโดยกดปุ่มด้านล่าง</p>
+      <a href="index.html" class="btn-goto"><i data-lucide="file-pen-line" class="icon-sm"></i> ไปกรอกแบบสอบถาม</a>
+    </div>
+
+    <div id="chartsSection">
+
+      <!-- ข้อมูลทั่วไป -->
+      <div class="section-title"><i data-lucide="user-round" class="icon-sec"></i> ข้อมูลทั่วไปผู้ตอบ</div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>เพศ</h3>
+            <span class="chart-count" id="totalCount2">0 คน</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="genderChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>ช่วงอายุ</h3>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="ageChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>สถานภาพ</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="statusChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>เคยใช้เว็บแอปหรือไม่</h3>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="hasUsedChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card medium">
+          <div class="chart-header">
+            <h3>ช่องทางเข้าถึงเว็บแอป</h3>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="channelChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ค่าเฉลี่ยรายตอน -->
+      <div class="section-title"><i data-lucide="trending-up" class="icon-sec"></i> ค่าเฉลี่ยรายด้าน (ภาพรวม)</div>
+      <div class="charts-grid">
+        <div class="chart-card wide">
+          <div class="chart-header">
+            <h3>Radar — ค่าเฉลี่ยความพึงพอใจแต่ละด้าน</h3>
+          </div>
+          <div class="chart-wrap radar" style="max-width:500px;margin:0 auto">
+            <canvas id="sectionMeanChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- รายข้อแต่ละตอน -->
+      <div class="section-title"><i data-lucide="zoom-in" class="icon-sec"></i> รายละเอียดค่าเฉลี่ยรายข้อ</div>
+      <div class="detail-grid">
+        <div class="detail-card">
+          <h3>ตอนที่ 2 — ด้านการใช้งานเว็บแอป</h3>
+          <canvas id="detail_s2" height="180"></canvas>
+        </div>
+        <div class="detail-card">
+          <h3>ตอนที่ 3 — ด้านข้อมูลแจ้งเตือนและแผนที่</h3>
+          <canvas id="detail_s3" height="180"></canvas>
+        </div>
+        <div class="detail-card">
+          <h3>ตอนที่ 4 — ด้านความรู้และการรับมือ</h3>
+          <canvas id="detail_s4" height="180"></canvas>
+        </div>
+        <div class="detail-card">
+          <h3>ตอนที่ 5 — ความพึงพอใจต่อ LINE OA</h3>
+          <canvas id="detail_s5" height="180"></canvas>
+        </div>
+        <div class="detail-card">
+          <h3>ตอนที่ 6 — ความพึงพอใจโดยรวม</h3>
+          <canvas id="detail_s6" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- ตาราง -->
+      <div class="section-title"><i data-lucide="table-2" class="icon-sec"></i> รายการตอบล่าสุด (10 รายการ)</div>
+      <div class="table-section">
+        <div class="table-header">
+          <h3>ข้อมูลผู้ตอบแบบสอบถาม</h3>
+          <span class="table-meta">แสดง 10 รายการล่าสุด</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>เพศ</th>
+                <th>อายุ</th>
+                <th>สถานภาพ</th>
+                <th>ด้าน 2</th>
+                <th>ด้าน 3</th>
+                <th>ด้าน 4</th>
+                <th>LINE OA</th>
+                <th>ภาพรวม</th>
+                <th>เฉลี่ยรวม</th>
+                <th>เวลา</th>
+              </tr>
+            </thead>
+            <tbody id="recentTableBody">
+              <tr><td colspan="11" style="text-align:center;color:#64748b;padding:2rem">ยังไม่มีข้อมูล</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end chartsSection -->
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>lucide.createIcons();</script>
+
+  <script>
+    // sync card
+    document.addEventListener('DOMContentLoaded', () => {
+      setInterval(() => {
+        const s = getStats();
+        const el = document.getElementById('totalCount2');
+        if (el && s) el.textContent = s.total + ' คน';
+      }, 10000);
+      const s = getStats();
+      const el = document.getElementById('totalCount2');
+      if (el && s) el.textContent = s.total + ' คน';
+    });
+  </script>
+
+</body>
+</html>

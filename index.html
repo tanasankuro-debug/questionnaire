@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบสอบถาม — HeatSafe Khon Kaen</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-icon"><i data-lucide="thermometer" class="icon-hdr"></i></div>
+    <div class="header-text">
+      <h1>HeatSafe Khon Kaen</h1>
+      <p>แบบสอบถามความพึงพอใจ — ชุดที่ 2</p>
+    </div>
+    <div class="header-actions">
+      <a href="dashboard.html" class="btn-outline"><i data-lucide="bar-chart-2" class="icon-sm"></i> ดูสถิติ</a>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-container">
+    <div class="progress-meta">
+      <span id="progressText">ตอนที่ 1 / 7</span>
+      <span id="progressPct">14%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar" style="width:14%"></div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <main class="survey-wrapper">
+    <form id="surveyForm" novalidate>
+
+      <!-- ===== ตอนที่ 1 — ข้อมูลทั่วไป ===== -->
+      <div class="step active" id="step1">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 1</span>
+          <h2>ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</h2>
+          <p>กรุณากรอกข้อมูลส่วนตัวเบื้องต้น (ใช้เพื่อวิเคราะห์เชิงสถิติเท่านั้น)</p>
+        </div>
+
+        <!-- เพศ -->
+        <div class="card">
+          <div class="card-label">เพศ</div>
+          <h3>เพศของท่านคือ</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="gender" value="male" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ชาย</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="female" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">หญิง</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="other" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ไม่ประสงค์ระบุ</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- อายุ -->
+        <div class="card">
+          <div class="card-label">อายุ</div>
+          <h3>ช่วงอายุของท่าน</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="ageGroup" value="lt15" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ต่ำกว่า 15 ปี</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="ageGroup" value="a15_20" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">15–20 ปี</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="ageGroup" value="a21_40" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">21–40 ปี</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="ageGroup" value="a41_60" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">41–60 ปี</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="ageGroup" value="gt60" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">มากกว่า 60 ปี</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- สถานภาพ -->
+        <div class="card">
+          <div class="card-label">สถานภาพ</div>
+          <h3>สถานภาพของท่าน</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="status" value="student" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">นักเรียน</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="status" value="teacher" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ครู / บุคลากรทางการศึกษา</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="status" value="parent" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ผู้ปกครอง</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="status" value="public" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ประชาชนทั่วไป</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="status" value="other" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">อื่น ๆ</span>
+            </label>
+          </div>
+          <input type="text" class="text-input" name="statusOther" placeholder="ระบุ (ถ้าเลือกอื่นๆ)" style="margin-top:0.75rem;" />
+        </div>
+
+        <!-- เคยใช้ -->
+        <div class="card">
+          <div class="card-label">ประสบการณ์</div>
+          <h3>ท่านเคยทดลองใช้เว็บแอป HeatSafe Khon Kaen หรือไม่</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="hasUsed" value="yes" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">เคย</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="hasUsed" value="no" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ยังไม่เคย</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ช่องทาง -->
+        <div class="card">
+          <div class="card-label">ช่องทางเข้าถึง</div>
+          <h3>ท่านเข้าถึงเว็บแอปผ่านช่องทางใด</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="accessChannel" value="line" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">LINE OA</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="accessChannel" value="qr" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">QR Code</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="accessChannel" value="link" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">ลิงก์เว็บไซต์</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="accessChannel" value="referral" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">มีผู้อื่นแนะนำ</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="accessChannel" value="other" />
+              <span class="radio-dot"></span>
+              <span class="radio-label">อื่น ๆ</span>
+            </label>
+          </div>
+          <input type="text" class="text-input" name="accessChannelOther" placeholder="ระบุ (ถ้าเลือกอื่นๆ)" style="margin-top:0.75rem;" />
+        </div>
+      </div>
+
+      <!-- ===== ตอนที่ 2 — ด้านการใช้งาน ===== -->
+      <div class="step" id="step2">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 2</span>
+          <h2>ความพึงพอใจด้านการใช้งานเว็บแอป</h2>
+          <p>กรุณาเลือกระดับความพึงพอใจ 1 (น้อยที่สุด) — 5 (มากที่สุด)</p>
+        </div>
+        <div class="card">
+          <table class="likert-table">
+            <thead>
+              <tr>
+                <th>รายการประเมิน</th>
+                <th class="score-head">1</th>
+                <th class="score-head">2</th>
+                <th class="score-head">3</th>
+                <th class="score-head">4</th>
+                <th class="score-head">5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="likert-row" data-name="s2_1">
+                <td>1. เว็บแอปใช้งานง่าย ไม่ซับซ้อน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_1_1" name="s2_1" value="1"><label class="score-label" for="s2_1_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_1_2" name="s2_1" value="2"><label class="score-label" for="s2_1_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_1_3" name="s2_1" value="3"><label class="score-label" for="s2_1_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_1_4" name="s2_1" value="4"><label class="score-label" for="s2_1_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_1_5" name="s2_1" value="5"><label class="score-label" for="s2_1_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s2_2">
+                <td>2. เมนูและปุ่มต่าง ๆ เข้าใจง่าย</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_2_1" name="s2_2" value="1"><label class="score-label" for="s2_2_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_2_2" name="s2_2" value="2"><label class="score-label" for="s2_2_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_2_3" name="s2_2" value="3"><label class="score-label" for="s2_2_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_2_4" name="s2_2" value="4"><label class="score-label" for="s2_2_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_2_5" name="s2_2" value="5"><label class="score-label" for="s2_2_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s2_3">
+                <td>3. การจัดวางข้อมูลเป็นระเบียบและค้นหาได้สะดวก</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_3_1" name="s2_3" value="1"><label class="score-label" for="s2_3_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_3_2" name="s2_3" value="2"><label class="score-label" for="s2_3_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_3_3" name="s2_3" value="3"><label class="score-label" for="s2_3_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_3_4" name="s2_3" value="4"><label class="score-label" for="s2_3_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_3_5" name="s2_3" value="5"><label class="score-label" for="s2_3_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s2_4">
+                <td>4. เว็บแอปเปิดใช้งานผ่านโทรศัพท์มือถือได้สะดวก</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_4_1" name="s2_4" value="1"><label class="score-label" for="s2_4_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_4_2" name="s2_4" value="2"><label class="score-label" for="s2_4_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_4_3" name="s2_4" value="3"><label class="score-label" for="s2_4_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_4_4" name="s2_4" value="4"><label class="score-label" for="s2_4_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_4_5" name="s2_4" value="5"><label class="score-label" for="s2_4_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s2_5">
+                <td>5. ความเร็วในการเข้าถึงข้อมูลอยู่ในระดับเหมาะสม</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_5_1" name="s2_5" value="1"><label class="score-label" for="s2_5_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_5_2" name="s2_5" value="2"><label class="score-label" for="s2_5_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_5_3" name="s2_5" value="3"><label class="score-label" for="s2_5_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_5_4" name="s2_5" value="4"><label class="score-label" for="s2_5_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s2_5_5" name="s2_5" value="5"><label class="score-label" for="s2_5_5">5</label></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="score-hint"><span>1 = น้อยที่สุด</span><span>5 = มากที่สุด</span></div>
+        </div>
+      </div>
+
+      <!-- ===== ตอนที่ 3 — แผนที่เชิงพื้นที่ ===== -->
+      <div class="step" id="step3">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 3</span>
+          <h2>ความพึงพอใจด้านข้อมูลแจ้งเตือนและแผนที่เชิงพื้นที่</h2>
+          <p>กรุณาเลือกระดับความพึงพอใจ 1 (น้อยที่สุด) — 5 (มากที่สุด)</p>
+        </div>
+        <div class="card">
+          <table class="likert-table">
+            <thead>
+              <tr>
+                <th>รายการประเมิน</th>
+                <th class="score-head">1</th>
+                <th class="score-head">2</th>
+                <th class="score-head">3</th>
+                <th class="score-head">4</th>
+                <th class="score-head">5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="likert-row" data-name="s3_1">
+                <td>1. ข้อมูลพื้นที่เสี่ยงความร้อนแสดงผลชัดเจน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_1_1" name="s3_1" value="1"><label class="score-label" for="s3_1_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_1_2" name="s3_1" value="2"><label class="score-label" for="s3_1_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_1_3" name="s3_1" value="3"><label class="score-label" for="s3_1_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_1_4" name="s3_1" value="4"><label class="score-label" for="s3_1_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_1_5" name="s3_1" value="5"><label class="score-label" for="s3_1_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s3_2">
+                <td>2. ข้อมูลพื้นที่เสี่ยงน้ำท่วมและฝุ่นเข้าใจง่าย</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_2_1" name="s3_2" value="1"><label class="score-label" for="s3_2_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_2_2" name="s3_2" value="2"><label class="score-label" for="s3_2_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_2_3" name="s3_2" value="3"><label class="score-label" for="s3_2_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_2_4" name="s3_2" value="4"><label class="score-label" for="s3_2_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_2_5" name="s3_2" value="5"><label class="score-label" for="s3_2_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s3_3">
+                <td>3. แผนที่ดิจิทัลช่วยให้มองเห็นพื้นที่เสี่ยงได้ชัดเจน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_3_1" name="s3_3" value="1"><label class="score-label" for="s3_3_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_3_2" name="s3_3" value="2"><label class="score-label" for="s3_3_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_3_3" name="s3_3" value="3"><label class="score-label" for="s3_3_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_3_4" name="s3_3" value="4"><label class="score-label" for="s3_3_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_3_5" name="s3_3" value="5"><label class="score-label" for="s3_3_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s3_4">
+                <td>4. สีและสัญลักษณ์แสดงระดับความเสี่ยงเข้าใจง่าย</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_4_1" name="s3_4" value="1"><label class="score-label" for="s3_4_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_4_2" name="s3_4" value="2"><label class="score-label" for="s3_4_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_4_3" name="s3_4" value="3"><label class="score-label" for="s3_4_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_4_4" name="s3_4" value="4"><label class="score-label" for="s3_4_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_4_5" name="s3_4" value="5"><label class="score-label" for="s3_4_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s3_5">
+                <td>5. ข้อมูลช่วยให้รับรู้สถานการณ์พื้นที่เสี่ยงมากขึ้น</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_5_1" name="s3_5" value="1"><label class="score-label" for="s3_5_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_5_2" name="s3_5" value="2"><label class="score-label" for="s3_5_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_5_3" name="s3_5" value="3"><label class="score-label" for="s3_5_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_5_4" name="s3_5" value="4"><label class="score-label" for="s3_5_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_5_5" name="s3_5" value="5"><label class="score-label" for="s3_5_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s3_6">
+                <td>6. ระบบช่วยให้วางแผนหลีกเลี่ยงพื้นที่เสี่ยงได้ดีขึ้น</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_6_1" name="s3_6" value="1"><label class="score-label" for="s3_6_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_6_2" name="s3_6" value="2"><label class="score-label" for="s3_6_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_6_3" name="s3_6" value="3"><label class="score-label" for="s3_6_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_6_4" name="s3_6" value="4"><label class="score-label" for="s3_6_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s3_6_5" name="s3_6" value="5"><label class="score-label" for="s3_6_5">5</label></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="score-hint"><span>1 = น้อยที่สุด</span><span>5 = มากที่สุด</span></div>
+        </div>
+      </div>
+
+      <!-- ===== ตอนที่ 4 — ความรู้และการรับมือ ===== -->
+      <div class="step" id="step4">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 4</span>
+          <h2>ความพึงพอใจด้านความรู้ การเฝ้าระวัง และการรับมือ</h2>
+          <p>กรุณาเลือกระดับความพึงพอใจ 1 (น้อยที่สุด) — 5 (มากที่สุด)</p>
+        </div>
+        <div class="card">
+          <table class="likert-table">
+            <thead>
+              <tr>
+                <th>รายการประเมิน</th>
+                <th class="score-head">1</th>
+                <th class="score-head">2</th>
+                <th class="score-head">3</th>
+                <th class="score-head">4</th>
+                <th class="score-head">5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="likert-row" data-name="s4_1">
+                <td>1. เนื้อหาเรื่องเกาะความร้อนเมืองเข้าใจง่าย</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_1_1" name="s4_1" value="1"><label class="score-label" for="s4_1_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_1_2" name="s4_1" value="2"><label class="score-label" for="s4_1_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_1_3" name="s4_1" value="3"><label class="score-label" for="s4_1_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_1_4" name="s4_1" value="4"><label class="score-label" for="s4_1_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_1_5" name="s4_1" value="5"><label class="score-label" for="s4_1_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s4_2">
+                <td>2. ข้อมูลเรื่องน้ำท่วมและฝุ่นมีประโยชน์ต่อชีวิตประจำวัน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_2_1" name="s4_2" value="1"><label class="score-label" for="s4_2_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_2_2" name="s4_2" value="2"><label class="score-label" for="s4_2_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_2_3" name="s4_2" value="3"><label class="score-label" for="s4_2_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_2_4" name="s4_2" value="4"><label class="score-label" for="s4_2_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_2_5" name="s4_2" value="5"><label class="score-label" for="s4_2_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s4_3">
+                <td>3. คำแนะนำในการเฝ้าระวังพื้นที่เสี่ยงมีความเหมาะสม</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_3_1" name="s4_3" value="1"><label class="score-label" for="s4_3_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_3_2" name="s4_3" value="2"><label class="score-label" for="s4_3_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_3_3" name="s4_3" value="3"><label class="score-label" for="s4_3_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_3_4" name="s4_3" value="4"><label class="score-label" for="s4_3_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_3_5" name="s4_3" value="5"><label class="score-label" for="s4_3_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s4_4">
+                <td>4. คำแนะนำรับมือกับความร้อน น้ำท่วม ฝุ่น นำไปใช้ได้จริง</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_4_1" name="s4_4" value="1"><label class="score-label" for="s4_4_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_4_2" name="s4_4" value="2"><label class="score-label" for="s4_4_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_4_3" name="s4_4" value="3"><label class="score-label" for="s4_4_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_4_4" name="s4_4" value="4"><label class="score-label" for="s4_4_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_4_5" name="s4_4" value="5"><label class="score-label" for="s4_4_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s4_5">
+                <td>5. แนวทางการป้องกันและแก้ไขปัญหานำเสนอได้ชัดเจน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_5_1" name="s4_5" value="1"><label class="score-label" for="s4_5_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_5_2" name="s4_5" value="2"><label class="score-label" for="s4_5_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_5_3" name="s4_5" value="3"><label class="score-label" for="s4_5_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_5_4" name="s4_5" value="4"><label class="score-label" for="s4_5_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_5_5" name="s4_5" value="5"><label class="score-label" for="s4_5_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s4_6">
+                <td>6. ข้อมูลหน่วยงานที่เกี่ยวข้องมีประโยชน์สำหรับการติดต่อ</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_6_1" name="s4_6" value="1"><label class="score-label" for="s4_6_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_6_2" name="s4_6" value="2"><label class="score-label" for="s4_6_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_6_3" name="s4_6" value="3"><label class="score-label" for="s4_6_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_6_4" name="s4_6" value="4"><label class="score-label" for="s4_6_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s4_6_5" name="s4_6" value="5"><label class="score-label" for="s4_6_5">5</label></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="score-hint"><span>1 = น้อยที่สุด</span><span>5 = มากที่สุด</span></div>
+        </div>
+      </div>
+
+      <!-- ===== ตอนที่ 5 — LINE OA ===== -->
+      <div class="step" id="step5">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 5</span>
+          <h2>ความพึงพอใจต่อ LINE OA</h2>
+          <p>กรุณาเลือกระดับความพึงพอใจ 1 (น้อยที่สุด) — 5 (มากที่สุด)</p>
+        </div>
+        <div class="card">
+          <table class="likert-table">
+            <thead>
+              <tr>
+                <th>รายการประเมิน</th>
+                <th class="score-head">1</th>
+                <th class="score-head">2</th>
+                <th class="score-head">3</th>
+                <th class="score-head">4</th>
+                <th class="score-head">5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="likert-row" data-name="s5_1">
+                <td>1. LINE OA ช่วยให้เข้าถึงเว็บแอปได้สะดวก</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_1_1" name="s5_1" value="1"><label class="score-label" for="s5_1_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_1_2" name="s5_1" value="2"><label class="score-label" for="s5_1_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_1_3" name="s5_1" value="3"><label class="score-label" for="s5_1_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_1_4" name="s5_1" value="4"><label class="score-label" for="s5_1_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_1_5" name="s5_1" value="5"><label class="score-label" for="s5_1_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s5_2">
+                <td>2. LINE OA เหมาะสมกับการเป็นสื่อกลางสื่อสารกับประชาชน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_2_1" name="s5_2" value="1"><label class="score-label" for="s5_2_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_2_2" name="s5_2" value="2"><label class="score-label" for="s5_2_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_2_3" name="s5_2" value="3"><label class="score-label" for="s5_2_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_2_4" name="s5_2" value="4"><label class="score-label" for="s5_2_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_2_5" name="s5_2" value="5"><label class="score-label" for="s5_2_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s5_3">
+                <td>3. การเชื่อมโยงจาก LINE OA ไปยังแผนที่และสื่อทำได้ง่าย</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_3_1" name="s5_3" value="1"><label class="score-label" for="s5_3_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_3_2" name="s5_3" value="2"><label class="score-label" for="s5_3_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_3_3" name="s5_3" value="3"><label class="score-label" for="s5_3_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_3_4" name="s5_3" value="4"><label class="score-label" for="s5_3_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_3_5" name="s5_3" value="5"><label class="score-label" for="s5_3_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s5_4">
+                <td>4. LINE OA ทำให้ประชาชนรับข้อมูลได้รวดเร็วขึ้น</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_4_1" name="s5_4" value="1"><label class="score-label" for="s5_4_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_4_2" name="s5_4" value="2"><label class="score-label" for="s5_4_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_4_3" name="s5_4" value="3"><label class="score-label" for="s5_4_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_4_4" name="s5_4" value="4"><label class="score-label" for="s5_4_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_4_5" name="s5_4" value="5"><label class="score-label" for="s5_4_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s5_5">
+                <td>5. โดยรวมพึงพอใจต่อการใช้ LINE OA ในโครงงานนี้</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_5_1" name="s5_5" value="1"><label class="score-label" for="s5_5_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_5_2" name="s5_5" value="2"><label class="score-label" for="s5_5_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_5_3" name="s5_5" value="3"><label class="score-label" for="s5_5_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_5_4" name="s5_5" value="4"><label class="score-label" for="s5_5_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s5_5_5" name="s5_5" value="5"><label class="score-label" for="s5_5_5">5</label></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="score-hint"><span>1 = น้อยที่สุด</span><span>5 = มากที่สุด</span></div>
+        </div>
+      </div>
+
+      <!-- ===== ตอนที่ 6 — ภาพรวม ===== -->
+      <div class="step" id="step6">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 6</span>
+          <h2>ความพึงพอใจโดยรวม</h2>
+          <p>กรุณาเลือกระดับความพึงพอใจ 1 (น้อยที่สุด) — 5 (มากที่สุด)</p>
+        </div>
+        <div class="card">
+          <table class="likert-table">
+            <thead>
+              <tr>
+                <th>รายการประเมิน</th>
+                <th class="score-head">1</th>
+                <th class="score-head">2</th>
+                <th class="score-head">3</th>
+                <th class="score-head">4</th>
+                <th class="score-head">5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="likert-row" data-name="s6_1">
+                <td>1. เว็บแอป HeatSafe Khon Kaen มีประโยชน์ต่อประชาชน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_1_1" name="s6_1" value="1"><label class="score-label" for="s6_1_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_1_2" name="s6_1" value="2"><label class="score-label" for="s6_1_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_1_3" name="s6_1" value="3"><label class="score-label" for="s6_1_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_1_4" name="s6_1" value="4"><label class="score-label" for="s6_1_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_1_5" name="s6_1" value="5"><label class="score-label" for="s6_1_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s6_2">
+                <td>2. ระบบนี้เหมาะสมกับการใช้ในโรงเรียนและชุมชน</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_2_1" name="s6_2" value="1"><label class="score-label" for="s6_2_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_2_2" name="s6_2" value="2"><label class="score-label" for="s6_2_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_2_3" name="s6_2" value="3"><label class="score-label" for="s6_2_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_2_4" name="s6_2" value="4"><label class="score-label" for="s6_2_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_2_5" name="s6_2" value="5"><label class="score-label" for="s6_2_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s6_3">
+                <td>3. ระบบช่วยให้ตระหนักถึงปัญหาความร้อน น้ำท่วม ฝุ่นมากขึ้น</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_3_1" name="s6_3" value="1"><label class="score-label" for="s6_3_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_3_2" name="s6_3" value="2"><label class="score-label" for="s6_3_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_3_3" name="s6_3" value="3"><label class="score-label" for="s6_3_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_3_4" name="s6_3" value="4"><label class="score-label" for="s6_3_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_3_5" name="s6_3" value="5"><label class="score-label" for="s6_3_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s6_4">
+                <td>4. ท่านต้องการให้มีการพัฒนาระบบนี้ต่อไป</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_4_1" name="s6_4" value="1"><label class="score-label" for="s6_4_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_4_2" name="s6_4" value="2"><label class="score-label" for="s6_4_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_4_3" name="s6_4" value="3"><label class="score-label" for="s6_4_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_4_4" name="s6_4" value="4"><label class="score-label" for="s6_4_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_4_5" name="s6_4" value="5"><label class="score-label" for="s6_4_5">5</label></td>
+              </tr>
+              <tr class="likert-row" data-name="s6_5">
+                <td>5. ความพึงพอใจโดยรวมต่อเว็บแอปและ LINE OA</td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_5_1" name="s6_5" value="1"><label class="score-label" for="s6_5_1">1</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_5_2" name="s6_5" value="2"><label class="score-label" for="s6_5_2">2</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_5_3" name="s6_5" value="3"><label class="score-label" for="s6_5_3">3</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_5_4" name="s6_5" value="4"><label class="score-label" for="s6_5_4">4</label></td>
+                <td class="score-cell"><input type="radio" class="score-radio" id="s6_5_5" name="s6_5" value="5"><label class="score-label" for="s6_5_5">5</label></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="score-hint"><span>1 = น้อยที่สุด</span><span>5 = มากที่สุด</span></div>
+        </div>
+      </div>
+
+      <!-- ===== ตอนที่ 7 — ข้อเสนอแนะ ===== -->
+      <div class="step" id="step7">
+        <div class="step-header">
+          <span class="step-badge">ตอนที่ 7</span>
+          <h2>ข้อเสนอแนะเพิ่มเติม</h2>
+          <p>ไม่บังคับกรอก — ข้อมูลของท่านจะเป็นประโยชน์อย่างยิ่งต่อการพัฒนาระบบ</p>
+        </div>
+        <div class="card">
+          <div class="textarea-group">
+            <div>
+              <div class="field-label">จุดเด่นของเว็บแอปหรือ LINE OA ที่ท่านชอบ <span>(ไม่บังคับ)</span></div>
+              <textarea class="text-input" name="strengths" rows="3" placeholder="เช่น หน้าตาสวยงาม ข้อมูลครบถ้วน ใช้งานง่าย..."></textarea>
+            </div>
+            <div>
+              <div class="field-label">สิ่งที่ควรปรับปรุง <span>(ไม่บังคับ)</span></div>
+              <textarea class="text-input" name="improvements" rows="3" placeholder="เช่น ควรเพิ่มภาษาอังกฤษ อยากให้โหลดเร็วขึ้น..."></textarea>
+            </div>
+            <div>
+              <div class="field-label">ฟังก์ชันหรือข้อมูลที่อยากให้เพิ่มในระบบ <span>(ไม่บังคับ)</span></div>
+              <textarea class="text-input" name="features" rows="3" placeholder="เช่น อยากให้แจ้งเตือนอัตโนมัติ อยากให้มีประวัติการแจ้งเตือน..."></textarea>
+            </div>
+            <div>
+              <div class="field-label">ข้อเสนอแนะอื่น ๆ <span>(ไม่บังคับ)</span></div>
+              <textarea class="text-input" name="otherSuggestions" rows="3" placeholder="ข้อคิดเห็นหรือข้อเสนอแนะเพิ่มเติม..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAV BUTTONS -->
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-prev" id="prevBtn" style="display:none"><i data-lucide="arrow-left" class="icon-sm"></i> ย้อนกลับ</button>
+        <button type="button" class="btn btn-next" id="nextBtn">ถัดไป <i data-lucide="arrow-right" class="icon-sm"></i></button>
+        <button type="button" class="btn btn-submit" id="submitBtn" style="display:none"><i data-lucide="send" class="icon-sm"></i> ส่งแบบสอบถาม</button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+      <div class="modal-icon"><i data-lucide="check-circle" class="icon-xl icon-check-done"></i></div>
+      <h2>ขอบคุณมาก!</h2>
+      <p>แบบสอบถามของท่านถูกบันทึกเรียบร้อยแล้ว<br>รหัสการตอบกลับของท่าน</p>
+      <div class="response-id" id="responseId">#000000</div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="newSurveyBtn"><i data-lucide="rotate-ccw" class="icon-sm"></i> ทำแบบสอบถามใหม่</button>
+        <button class="btn btn-primary" id="dashboardBtn"><i data-lucide="bar-chart-2" class="icon-sm"></i> ดูสถิติ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/survey.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
